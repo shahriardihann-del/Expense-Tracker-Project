@@ -1,0 +1,23 @@
+[
+    {
+        "amount": 120,
+        "category": "Academic",
+        "date": "2026-04-12",
+        "id": "1775948264170",
+        "name": "Books"
+    },
+    {
+        "amount": 500,
+        "category": "Transport",
+        "date": "2026-04-12",
+        "id": "1775949427131",
+        "name": "Transport"
+    },
+    {
+        "amount": 100,
+        "category": "Food",
+        "date": "2026-04-12",
+        "id": "1775951557868",
+        "name": "food"
+    }
+]
