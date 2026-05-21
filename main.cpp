@@ -41,33 +41,33 @@ int main()
         res.set_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
         res.set_header("Access-Control-Allow-Headers", "Content-Type"); });
 
-    // 🌟 UPDATED: GET Route with Filtering Logic
+    //   GET Route with Category Filtering Logic
     svr.Get("/api/expenses", [](const httplib::Request &req, httplib::Response &res)
             {
         res.set_header("Access-Control-Allow-Origin", "*");
         
         json allExpenses = readExpenses();
         
-        // C++ চেক করছে ইউজার কোনো নির্দিষ্ট ক্যাটাগরি ফিল্টার করতে চেয়েছে কি না
+        // Check if the user passed a specific "category" parameter in the request
         if (req.has_param("category")) {
             string filterCategory = req.get_param_value("category");
             
             if (filterCategory != "All") {
-                json filteredExpenses = json::array(); // ফাঁকা অ্যারে তৈরি
+                json filteredExpenses = json::array(); // Initialize an empty JSON array for filtered data
                 
-                // C++ লুপ চালিয়ে শুধু ফিল্টার করা ক্যাটাগরির ডেটা খুঁজছে
+                // Iterate through the database and extract expenses matching the requested category
                 for (const auto& expense : allExpenses) {
                     if (expense["category"] == filterCategory) {
                         filteredExpenses.push_back(expense);
                     }
                 }
-                // শুধু ফিল্টার করা ডেটা ফ্রন্টএন্ডে পাঠানো হচ্ছে
+                // Return only the filtered expenses to the frontend
                 res.set_content(filteredExpenses.dump(), "application/json");
                 return;
             }
         }
         
-        // ফিল্টার না চাইলে সব ডেটা পাঠিয়ে দেওয়া হবে
+        // If no filter is applied or "All" is requested, return the entire database
         res.set_content(allExpenses.dump(), "application/json"); });
 
     svr.Post("/api/add-expense", [](const httplib::Request &req, httplib::Response &res)
